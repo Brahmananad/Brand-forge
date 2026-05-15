@@ -1,10 +1,17 @@
 // src/components/BrandForgeWebsite.jsx
 
-import React from "react";
+import React, { useState } from "react";
 import "./BrandForgeWebsite.css";
 import { motion } from "framer-motion";
+import logo from "../assets/logo.jpeg";
+
+
+// IMPORT PROJECT IMAGE
+import projectBanner from "../assets/gopal-krishna-banner.png";
 
 function BrandForgeWebsite() {
+  const [chatOpen, setChatOpen] = useState(false);
+
   const services = [
     {
       title: "SEO Optimization",
@@ -52,15 +59,27 @@ Message: ${message}`;
 
   return (
     <div className="website">
+
       {/* Navbar */}
       <nav className="navbar">
-        <motion.h1
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="logo"
-        >
-          BrandForge
-        </motion.h1>
+        <motion.div
+  initial={{ opacity: 0, y: -20 }}
+  animate={{ opacity: 1, y: 0 }}
+  className="logo-container"
+>
+  <div className="logo-circle">
+    <img
+      src={logo}
+      alt="BrandForge Logo"
+      className="logo-img"
+    />
+  </div>
+
+  <div className="brand-name">
+    <span className="brand-white">Brand</span>
+    <span className="brand-orange">Forge</span>
+  </div>
+</motion.div>
 
         <div className="nav-links">
           <a href="#services">Services</a>
@@ -71,7 +90,7 @@ Message: ${message}`;
         <button className="nav-btn">Get Started</button>
       </nav>
 
-      {/* Hero */}
+      {/* Hero Section */}
       <section className="hero">
         <motion.div
           className="hero-text"
@@ -131,18 +150,25 @@ Message: ${message}`;
       <section id="projects" className="projects">
         <h2>Our Projects</h2>
 
-        <div className="project-card">
+        <motion.div
+          className="project-card"
+          initial={{ opacity: 0, y: 80 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          {/* PROJECT IMAGE */}
           <img
-            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop"
-            alt="Project"
+            src={projectBanner}
+            alt="Gopal Krishna Fab & Engg"
           />
 
           <div className="project-content">
             <h3>Gopal Krishna Fab & Engg</h3>
 
             <p>
-              Website Development, SEO Optimization, Social Media
-              Management, and WhatsApp Automation services.
+              Industrial fabrication and engineering solutions with
+              Website Development, SEO Optimization,
+              Social Media Management, and WhatsApp Automation.
             </p>
 
             <a
@@ -153,7 +179,7 @@ Message: ${message}`;
               Live Preview
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Contact */}
@@ -169,7 +195,6 @@ Message: ${message}`;
           <p>📞 +91 8750500178</p>
         </div>
 
-        {/* Form */}
         <form className="enquiry-form" onSubmit={handleSubmit}>
           <input
             type="text"
@@ -180,6 +205,7 @@ Message: ${message}`;
 
           <select name="service" required>
             <option value="">Select Service</option>
+
             <option value="Website Development">
               Website Development
             </option>
@@ -222,50 +248,71 @@ Message: ${message}`;
         </form>
       </section>
 
-      {/* Floating Chatbot */}
-      <div className="chatbot">
-        <div className="chat-header">
-          BrandForge Assistant
-        </div>
+      {/* Floating Chat Button */}
+      <div
+        className="chat-float-btn"
+        onClick={() => setChatOpen(!chatOpen)}
+      >
+        💬
+      </div>
 
-        <div className="chat-body">
-          <p>👋 Hello! How can we assist you today?</p>
+      {/* Chatbot */}
+      {chatOpen && (
+        <div className="chatbot">
+          <div className="chat-header">
+            BrandForge Assistant
 
-          <div className="chat-buttons">
-            <a
-              href="https://wa.me/917678186377?text=Hello%20I%20want%20Website%20Development"
-              target="_blank"
-              rel="noreferrer"
+            <span
+              className="close-btn"
+              onClick={() => setChatOpen(false)}
             >
-              Website Development
-            </a>
+              ✖
+            </span>
+          </div>
 
-            <a
-              href="https://wa.me/918750500178?text=Hello%20I%20want%20SEO%20Services"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SEO Services
-            </a>
+          <div className="chat-body">
+            <p>
+              👋 Hello! How can we assist you today?
+            </p>
 
-            <a
-              href="https://wa.me/917678186377?text=Hello%20I%20want%20WhatsApp%20Automation"
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp Automation
-            </a>
+            <div className="chat-buttons">
 
-            <a
-              href="https://wa.me/918750500178?text=Hello%20I%20want%20Social%20Media%20Marketing"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Social Media Marketing
-            </a>
+              <a
+                href="https://wa.me/917678186377?text=Website Development"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Website Development
+              </a>
+
+              <a
+                href="https://wa.me/918750500178?text=SEO Services"
+                target="_blank"
+                rel="noreferrer"
+              >
+                SEO Services
+              </a>
+
+              <a
+                href="https://wa.me/917678186377?text=WhatsApp Automation"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp Automation
+              </a>
+
+              <a
+                href="https://wa.me/918750500178?text=Social Media Marketing"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Social Media Marketing
+              </a>
+
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Footer */}
       <footer className="footer">
